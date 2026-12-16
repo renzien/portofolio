@@ -11,7 +11,7 @@ Ekstrak ZIP tema terbaru. Buka folder `alif-rizki-portfolio` yang berisi `packag
 1. Buka repositori `portofolio` yang sudah terhubung ke Vercel.
 2. Pilih **Add file → Upload files** pada root repositori.
 3. Tarik **isi folder** hasil ekstrak ke halaman upload, bukan folder pembungkus `alif-rizki-portfolio`.
-4. Sertakan `app`, `components`, `lib`, `public`, `scripts`, `tests`, `package.json`, `package-lock.json`, dan berkas konfigurasi lain di paket. Ilustrasi kolase baru ada di `public/images/pastel-objects.webp`.
+4. Sertakan `app`, `components`, `lib`, `public`, `scripts`, `tests`, `package.json`, `package-lock.json`, dan berkas konfigurasi lain di paket. Sertakan juga `postcss.config.mjs`, folder `components/liquid-glass` beserta lisensinya, dan gambar `public/images/twilight.webp`.
 5. Commit ke branch yang digunakan Vercel, biasanya `main`.
 
 Root Directory Vercel harus tetap mengarah ke folder yang berisi `package.json`. Paket tidak menyertakan file `.env.local` dan `.admin-bootstrap.json`. Jangan unggah file tersebut dari salinan lama.
@@ -36,19 +36,14 @@ Vercel biasanya melakukan deploy setelah commit ke branch production. Periksa me
 
 Setelah status Ready, buka website dan lakukan refresh. Jika browser masih menampilkan desain lama, gunakan Ctrl+F5. Login ke `/admin` menggunakan akun yang sudah ada.
 
-## Konten pada desain baru
+## Mengelola konten
 
-- Lima proyek publik pertama, sesuai angka urutan admin, menjadi kolase beranda.
-- Kartu yang belum berisi proyek memakai gambar/ilustrasi visual; tidak menambah proyek ke database.
-- Jumlah karya dihitung dari proyek yang berstatus Publik.
-- Judul dan intro lama tetap ditampilkan di blok perkenalan; profil dan kontak tetap dapat diedit dari admin.
-- Kedua gambar hero dari admin mengisi slot pendamping di kolase.
-- Bagian Tentang memuat maskot kecil yang bergerak saat masuk layar. Bio dan keahlian diambil dari pengaturan admin.
-- Tombol Android tetap download dan GitHub. Tombol Unity tetap play dan download.
-- Kategori App tersedia pada filter publik dan pilihan kategori di admin. Gunakan untuk aplikasi umum, desktop, atau web. App mendukung tautan download, repositori GitHub, dan URL buka aplikasi opsional.
-- Proyek lama tidak diubah kategorinya secara otomatis. Untuk mengelompokkan ulang, edit proyek di admin, pilih App, lalu simpan.
-- Kartu kategori membuka galeri dengan filter yang sesuai. Panel kontak mengambil Email, GitHub, dan LinkedIn dari data profil.
-- Animasi ikon, lambaian maskot, dan transisi mengikuti preferensi gerakan terbatas dari perangkat. Loading robot tetap bisa dilewati.
+1. Di **Pengalaman**, cek tiga riwayat awal yang sudah dikonfirmasi. Gunakan **Tambah pengalaman** atau edit langsung di kartu yang tersedia. Isi jabatan, perusahaan atau organisasi, dan bulan mulai. Kosongkan bulan selesai untuk menampilkan “Sekarang”.
+2. Gunakan tombol panah untuk mengubah urutan. Tombol tempat sampah menghapus entri dari daftar setelah konfirmasi. Klik **Simpan pengalaman** untuk menerapkan perubahan. Jika kamu menyimpan daftar kosong, bagian Pengalaman dan tautan navigasinya ikut hilang.
+3. Riwayat awal berasal dari kode hingga penyimpanan pertama. Setelah itu daftar tersimpan di dokumen profil MongoDB. Perbarui riwayat melalui admin jika profil LinkedIn berubah.
+4. **Profil & kontak** mengatur nama, profesi, bio, keahlian, lokasi, serta tautan GitHub, LinkedIn, dan email.
+5. **Beranda & tampilan** mengatur perkenalan, judul pengantar di bagian Tentang, dan dua latar tambahan. Gunakan panah di bawah beranda untuk beralih dari ilustrasi senja ke latar tambahan.
+6. **Karya & proyek** mengelola proyek Android, Unity, serta App. Draf hanya muncul di admin.
 
 ## Menjalankan di komputer (opsional)
 

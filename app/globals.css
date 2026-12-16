@@ -1,12 +1,15 @@
-@import url("./admin.css");
-@import url("./startup.css");
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./admin.css";
+@source "../components/liquid-glass";
 :root {
-  --paper: #f9f8f4;
-  --ink: #171813;
-  --muted: #74746a;
-  --line: #e5e4dc;
-  --blue: #343d29;
-  --cream: #eeecdf;
+  --paper: #081527;
+  --ink: #f9fbff;
+  --muted: #b7c7dc;
+  --line: #ffffff26;
+  --blue: #285f9a;
+  --cream: #203954;
   --font: "DM Sans Variable", sans-serif;
   --serif: "Instrument Serif", Georgia, serif;
 }
@@ -15,7 +18,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 35px;
+  scroll-padding-top: 16px;
 }
 body {
   margin: 0;
@@ -58,11 +61,12 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid #72784a;
+  outline: 2px solid #ffb892;
   outline-offset: 4px;
 }
 ::selection {
-  background: #d9dbba;
+  background: #416d98;
+  color: white;
 }
 h1,
 h2,
@@ -135,7 +139,7 @@ svg {
   color: #fff;
 }
 .primary:hover {
-  background: #20271a;
+  background: #235283;
 }
 .secondary {
   background: var(--cream);
@@ -201,7 +205,7 @@ svg {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #eae8df;
+  background: #132842;
 }
 .liquid-image > img {
   display: block;
@@ -220,7 +224,7 @@ svg {
   position: fixed;
   top: -80px;
   left: 20px;
-  background: var(--ink);
+  background: var(--paper);
   color: #fff;
   padding: 15px;
   z-index: 100;

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowUpRight,
+  BriefcaseBusiness,
   Check,
   FolderOpen,
   Gamepad2,
@@ -20,8 +21,10 @@ import {
   UserRound,
   X,
 } from "lucide-react";
-import type { Project, SiteSettings } from "@/lib/types";
+import type { Experience, Project, SiteSettings } from "@/lib/types";
 import AccountSettings from "./AccountSettings";
+import ExperienceEditor from "./ExperienceEditor";
+import { GlassButton } from "./liquid-glass/glass-button";
 async function request(url: string, method: string, data?: unknown) {
   const response = await fetch(url, {
     method,
@@ -129,17 +132,21 @@ const blankProject = (order: number): Project => ({
 });
 export default function AdminEditor({
   initialSettings,
+  initialExperience,
+  initialRevision,
   initialProjects,
   email,
 }: {
   initialSettings: SiteSettings;
+  initialExperience: Experience[];
+  initialRevision: number;
   initialProjects: Project[];
   email: string;
 }) {
   const [settings, setSettings] = useState(initialSettings),
     [projects, setProjects] = useState(initialProjects);
   const [tab, setTab] = useState<
-    "projects" | "profile" | "appearance" | "account"
+    "projects" | "profile" | "appearance" | "experience" | "account"
   >("projects");
   const [editing, setEditing] = useState<Project | null>(null),
     [busy, setBusy] = useState(false),
@@ -147,6 +154,14 @@ export default function AdminEditor({
   const [notice, setNotice] = useState(""),
     [error, setError] = useState("");
   const [dirty, setDirty] = useState(false);
+  const [experience, setExperience] = useState(initialExperience);
+  const [revision, setRevision] = useState(initialRevision);
+  const [experienceDirty, setExperienceDirty] = useState(false);
+  const hasChanges = dirty || experienceDirty;
+  useEffect(() => {
+    setNotice("");
+    setError("");
+  }, [tab]);
   const dialog = useRef<HTMLDialogElement>(null);
   const deleteDialog = useRef<HTMLDialogElement>(null);
   const [deleting, setDeleting] = useState<Project | null>(null);
@@ -168,14 +183,14 @@ export default function AdminEditor({
     else deleteDialog.current?.close();
   }, [Boolean(deleting)]);
   useEffect(() => {
-    if (!dirty && !editing) return;
+    if (!hasChanges && !editing) return;
     const guard = (e: BeforeUnloadEvent) => {
       e.preventDefault();
       e.returnValue = "";
     };
     window.addEventListener("beforeunload", guard);
     return () => window.removeEventListener("beforeunload", guard);
-  }, [dirty, editing]);
+  }, [hasChanges, editing]);
   // Optional browser agent support: opens the same visible editor, without saving or publishing.
   useEffect(() => {
     type Context = {
@@ -225,6 +240,25 @@ export default function AdminEditor({
     ).catch(() => {});
     return () => lifecycle.abort();
   }, [projects.length]);
+  async function saveExperience() {
+    setBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const saved = await request("/api/admin/experience", "PUT", {
+        experience,
+        revision,
+      });
+      setExperience(saved.experience);
+      setRevision(saved.revision);
+      setExperienceDirty(false);
+      setNotice("Pengalaman berhasil disimpan.");
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
   async function saveSettings(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
@@ -268,6 +302,12 @@ export default function AdminEditor({
             <UserRound size={18} /> Profil & kontak
           </button>
           <button
+            className={tab === "experience" ? "active" : ""}
+            onClick={() => setTab("experience")}
+          >
+            <BriefcaseBusiness size={18} /> Pengalaman {experienceDirty && "•"}
+          </button>
+          <button
             className={tab === "appearance" ? "active" : ""}
             onClick={() => setTab("appearance")}
           >
@@ -293,7 +333,7 @@ export default function AdminEditor({
             disabled={busy}
             onClick={async () => {
               if (
-                dirty &&
+                hasChanges &&
                 !confirm("Ada perubahan belum disimpan. Keluar dari studio?")
               )
                 return;
@@ -301,6 +341,7 @@ export default function AdminEditor({
               try {
                 await request("/api/auth/logout", "POST");
                 setDirty(false);
+                setExperienceDirty(false);
                 setEditing(null);
                 window.location.assign("/admin/login");
               } catch (err) {
@@ -317,13 +358,15 @@ export default function AdminEditor({
         <div className="admin-topline">
           <span>
             WORKSPACE /{" "}
-            {tab === "projects"
-              ? "KARYA"
-              : tab === "profile"
-                ? "PROFIL"
-                : tab === "account"
-                  ? "AKUN"
-                  : "TAMPILAN"}
+            {
+              {
+                projects: "KARYA",
+                profile: "PROFIL",
+                account: "AKUN",
+                appearance: "TAMPILAN",
+                experience: "PENGALAMAN",
+              }[tab]
+            }
           </span>
           <a href="/" target="_blank" rel="noopener noreferrer">
             Buka website <ArrowUpRight size={15} />
@@ -333,32 +376,39 @@ export default function AdminEditor({
           <div>
             <span className="eyebrow">HALO, ALIF.</span>
             <h1>
-              {tab === "projects"
-                ? "Ruang untuk karyamu."
-                : tab === "profile"
-                  ? "Ceritakan tentang dirimu."
-                  : tab === "account"
-                    ? "Kendalikan aksesmu."
-                    : "Buat kesan pertama."}
+              {
+                {
+                  projects: "Karya & proyek",
+                  profile: "Profil & kontak",
+                  account: "Akun & keamanan",
+                  appearance: "Beranda & tampilan",
+                  experience: "Pengalaman kerja",
+                }[tab]
+              }
             </h1>
             <p>
               {tab === "projects"
                 ? "Kelola aplikasi dan game yang ingin kamu bagikan."
-                : tab === "account"
-                  ? "Kelola email dan password untuk masuk ke studio."
-                  : "Perubahan yang disimpan langsung tampil di portofolio."}
+                : tab === "experience"
+                  ? "Gunakan panah untuk mengatur urutan pengalaman di portofolio."
+                  : tab === "account"
+                    ? "Kelola email dan password untuk masuk ke studio."
+                    : "Perubahan yang disimpan langsung tampil di portofolio."}
             </p>
           </div>
           {tab === "projects" && (
-            <button
-              className="button primary"
+            <GlassButton
+              className="studio-save"
+              material="tinted"
+              icon={<Plus size={17} />}
+              iconPosition="start"
               onClick={() => {
                 setError("");
                 setEditing(blankProject(projects.length));
               }}
             >
-              <Plus size={17} /> Tambah proyek
-            </button>
+              Tambah proyek
+            </GlassButton>
           )}
         </header>
         {notice && (
@@ -488,8 +538,21 @@ export default function AdminEditor({
               </div>
             )}
           </>
+        ) : tab === "experience" ? (
+          <ExperienceEditor
+            entries={experience}
+            busy={busy}
+            dirty={experienceDirty}
+            onSave={saveExperience}
+            onChange={(next) => {
+              setExperience(next);
+              setExperienceDirty(true);
+              setNotice("");
+              setError("");
+            }}
+          />
         ) : tab === "account" ? (
-          <AccountSettings email={email} hasUnsavedChanges={dirty} />
+          <AccountSettings email={email} hasUnsavedChanges={hasChanges} />
         ) : (
           <form className="settings-form" onSubmit={saveSettings}>
             {tab === "profile" ? (
@@ -603,7 +666,7 @@ export default function AdminEditor({
                 <section className="editor-card">
                   <h2>Teks beranda</h2>
                   <label className="field">
-                    Judul utama
+                    Judul pengantar di bagian Tentang
                     <input
                       required
                       maxLength={70}
@@ -635,13 +698,13 @@ export default function AdminEditor({
                 <section className="editor-card">
                   <h2>Visual & interaksi</h2>
                   <ImageField
-                    label="Gambar utama beranda"
+                    label="Latar tambahan pertama"
                     value={settings.heroImage}
                     onChange={(url) => setField("heroImage", url)}
                     setUploading={setUploading}
                   />
                   <ImageField
-                    label="Gambar kedua beranda"
+                    label="Latar tambahan kedua"
                     value={settings.heroSecondaryImage}
                     onChange={(url) => setField("heroSecondaryImage", url)}
                     setUploading={setUploading}

@@ -1,18 +1,44 @@
-import type { Project, SiteSettings } from "./types";
+import type { Experience, Project, SiteSettings } from "./types";
+export const defaultExperience: Experience[] = [
+  {
+    id: "falah",
+    role: "Simulator Developer",
+    company: "PT Falah Inovasi Teknologi",
+    start: "2024-02",
+    end: "",
+    description: "Mengembangkan plugin untuk simulator penerbangan serta pengalaman virtual reality dan mixed reality dengan Unreal Engine 5.",
+  },
+  {
+    id: "gdsc",
+    role: "Media & Creatives",
+    company: "Google Developer Student Clubs · IT Telkom Purwokerto",
+    start: "2022-11",
+    end: "2023-11",
+    description: "",
+  },
+  {
+    id: "skilvul",
+    role: "Game Development",
+    company: "Skilvul",
+    start: "2022-06",
+    end: "2022-11",
+    description: "",
+  },
+];
 export const defaultSettings: SiteSettings = {
-  name: "Alif Rizki",
-  role: "Unity, Android & App Developer",
+  name: "Alif Rizki Ramdhana",
+  role: "Software & Game Developer",
   headline: "Dari baris kode,",
   headlineAccent: "jadi pengalaman.",
   intro:
-    "Halo, aku Alif. Aku membangun aplikasi Android yang memudahkan dan dunia game yang ingin terus dijelajahi.",
+    "Aku membuat simulator, aplikasi Android, dan game Unity. Di sini kamu bisa menjelajahi proyek dan perjalanan kerjaku.",
   aboutTitle: "Rasa ingin tahu.\nBertemu baris kode.",
   aboutText:
     "Aku Alif Rizki, seorang developer yang senang mengubah ide menjadi sesuatu yang bisa disentuh, dimainkan, dan digunakan. Fokusku ada di pengembangan aplikasi Android dan game menggunakan Unity.\n\nBagiku, detail kecil membuat perbedaan besar. Dari interaksi yang terasa natural sampai mekanik game yang membuat penasaran.",
   location: "Indonesia",
   email: "",
   githubUrl: "",
-  linkedinUrl: "",
+  linkedinUrl: "https://www.linkedin.com/in/alifrizkiramdhana/",
   heroImage: "/images/liquid.webp",
   heroSecondaryImage: "/images/valley.webp",
   contactTitle: "Punya ide menarik?\nMari wujudkan.",

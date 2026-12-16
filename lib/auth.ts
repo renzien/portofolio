@@ -76,8 +76,7 @@ export function checkOrigin(request: Request) {
       "Permintaan berasal dari alamat yang tidak diizinkan.",
     );
 }
-export async function limitedJson(request: Request) {
-  const max = 32768;
+export async function limitedJson(request: Request, max = 32768) {
   if (Number(request.headers.get("content-length") || 0) > max)
     throw new ApiError(413, "Data terlalu besar.");
   if (!request.headers.get("content-type")?.includes("application/json"))

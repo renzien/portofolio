@@ -44,6 +44,37 @@ export const projectSchema = z
     sample: z.boolean(),
   })
   .strict();
+const month = z
+  .string()
+  .regex(/^(19|20)\d{2}-(0[1-9]|1[0-2])$/, "Isi bulan dan tahun.");
+const experienceEntry = z
+  .strictObject({
+    id: z.string().regex(/^[a-zA-Z0-9_-]{1,64}$/),
+    role: z.string().trim().min(1, "Isi jabatan.").max(100),
+    company: z
+      .string()
+      .trim()
+      .min(1, "Isi perusahaan atau organisasi.")
+      .max(120),
+    start: month,
+    end: z.union([month, z.literal("")]),
+    description: z.string().trim().max(800),
+  })
+  .refine((item) => !item.end || item.end >= item.start, {
+    path: ["end"],
+    message: "Tanggal selesai harus sama atau setelah tanggal mulai.",
+  });
+export const experienceSchema = z.strictObject({
+  experience: z
+    .array(experienceEntry)
+    .max(25)
+    .refine(
+      (entries) =>
+        new Set(entries.map((item) => item.id)).size === entries.length,
+      "ID pengalaman harus unik.",
+    ),
+  revision: z.number().int().nonnegative(),
+});
 export const settingsSchema = z
   .object({
     name: z.string().trim().min(1).max(60),

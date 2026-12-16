@@ -4,7 +4,7 @@
   min-height: 100vh;
 }
 .login-art {
-  background: #e7dfc9;
+  background: transparent;
   padding: 55px;
   display: flex;
   flex-direction: column;
@@ -19,18 +19,18 @@
   line-height: 1.1;
 }
 .login-art h1 em {
-  color: #6c7052;
+  color: var(--muted);
 }
 .login-art p {
   max-width: 340px;
-  color: #69755e;
+  color: var(--muted);
   line-height: 1.7;
   font-size: 15px;
 }
 .login-art-footer {
   font-size: 11px;
   letter-spacing: 0.13em;
-  color: #728064;
+  color: var(--muted);
 }
 .login-side {
   padding: 45px 10%;
@@ -44,7 +44,7 @@
   align-items: center;
   gap: 10px;
   font-size: 13px;
-  color: #72786d;
+  color: var(--muted);
   position: absolute;
   top: 45px;
 }
@@ -59,8 +59,8 @@
   justify-content: center;
   width: 50px;
   height: 50px;
-  border: 1px solid #dfe3d9;
-  background: #f0f2ed;
+  border: 1px solid var(--line);
+  background: #ffffff18;
   border-radius: 15px;
   margin-bottom: 30px;
 }
@@ -71,14 +71,14 @@
 }
 .login-box > p {
   font-size: 14px;
-  color: #7a8074;
+  color: var(--muted);
   margin-bottom: 27px;
 }
 .login-box > small {
   display: block;
   text-align: center;
   margin: 22px 0;
-  color: #8a9083;
+  color: var(--muted);
   font-size: 12px;
 }
 .field {
@@ -94,10 +94,10 @@
 .field select {
   width: 100%;
   padding: 13px 14px;
-  border: 1px solid #dfe3da;
+  border: 1px solid var(--line);
   border-radius: 9px;
-  background: #fff;
-  color: #282f23;
+  background: #112842;
+  color: var(--muted);
   font-size: 14px;
   min-width: 0;
   font-weight: 400;
@@ -159,12 +159,12 @@
 .admin-shell {
   display: flex;
   min-height: 100vh;
-  background: #f6f5ef;
+  background: #081527;
 }
 .admin-sidebar {
   width: 250px;
-  background: #fff;
-  border-right: 1px solid #e5e8df;
+  background: #112842;
+  border-right: 1px solid var(--line);
   padding: 34px 22px;
   position: fixed;
   top: 0;
@@ -179,7 +179,7 @@
 .studio-label {
   font-size: 10px;
   letter-spacing: 0.15em;
-  color: #929889;
+  color: var(--muted);
   margin: 19px 0 40px 15px;
 }
 .admin-sidebar nav {
@@ -197,22 +197,22 @@
   border-radius: 9px;
   font-size: 13px;
   padding: 14px 13px;
-  color: #79816d;
+  color: var(--muted);
 }
 .admin-sidebar nav button.active {
-  color: #4f593c;
-  background: #eeecdf;
+  color: var(--muted);
+  background: #ffffff1f;
 }
 .admin-sidebar nav button span {
   margin-left: auto;
-  background: #dfdec9;
+  background: #ffffff24;
   border-radius: 5px;
   padding: 2px 5px;
   font-size: 10px;
 }
 .sidebar-bottom {
   margin-top: auto;
-  border-top: 1px solid #e7e9e1;
+  border-top: 1px solid var(--line);
   padding: 23px 12px 0;
   display: flex;
   flex-direction: column;
@@ -226,13 +226,13 @@
 }
 .sidebar-bottom > span {
   font-size: 11px;
-  color: #8a9181;
+  color: var(--muted);
   overflow-wrap: anywhere;
 }
 .sidebar-bottom button {
   background: transparent;
   border: 0;
-  color: #747e68;
+  color: var(--muted);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -250,10 +250,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #e3e7db;
+  border-bottom: 1px solid var(--line);
   font-size: 11px;
   letter-spacing: 0.05em;
-  color: #87917a;
+  color: var(--muted);
 }
 .admin-topline > a {
   display: flex;
@@ -261,7 +261,7 @@
   gap: 8px;
   font-size: 12px;
   letter-spacing: 0;
-  color: #48563a;
+  color: var(--muted);
 }
 .admin-title {
   display: flex;
@@ -278,7 +278,7 @@
 }
 .admin-title p {
   font-size: 14px;
-  color: #8a9380;
+  color: var(--muted);
   margin: 0;
 }
 .admin-title .button {
@@ -293,8 +293,8 @@
   margin-bottom: 40px;
 }
 .admin-stats > div {
-  border: 1px solid #e1e6d9;
-  background: white;
+  border: 1px solid var(--line);
+  background: #d5e7ff0c;
   border-radius: 13px;
   padding: 22px;
   display: grid;
@@ -305,11 +305,11 @@
   width: 20px;
   grid-column: 2;
   grid-row: 1/3;
-  color: #93a582;
+  color: var(--muted);
 }
 .admin-stats span {
   font-size: 12px;
-  color: #89967b;
+  color: var(--muted);
 }
 .admin-stats strong {
   font-size: 34px;
@@ -330,7 +330,7 @@
 }
 .admin-list-title > span {
   font-size: 12px;
-  color: #89957a;
+  color: var(--muted);
 }
 .admin-project-list {
   display: flex;
@@ -342,8 +342,8 @@
   align-items: center;
   gap: 17px;
   padding: 17px;
-  background: white;
-  border: 1px solid #e2e7d9;
+  background: #d5e7ff0c;
+  border: 1px solid var(--line);
   border-radius: 12px;
 }
 .admin-project-thumb {
@@ -352,11 +352,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #e9efdf;
+  background: #ffffff14;
   border-radius: 7px;
   overflow: hidden;
   flex-shrink: 0;
-  color: #7d9064;
+  color: var(--muted);
 }
 .admin-project-thumb img {
   width: 100%;
@@ -375,15 +375,15 @@
 }
 .admin-project-info p {
   font-size: 11px;
-  color: #899579;
+  color: var(--muted);
   margin: 0;
 }
 .status-tag {
   padding: 7px 11px;
   border-radius: 20px;
-  background: #f0f1ed;
+  background: #ffffff14;
   font-size: 11px;
-  color: #8b917f;
+  color: var(--muted);
 }
 .status-tag.published {
   background: #eef5e5;
@@ -406,9 +406,9 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  border-top: 1px solid #e7e9e1;
+  border-top: 1px solid var(--line);
   padding-top: 18px;
-  color: #6c795d;
+  color: var(--muted);
   font-size: 12px;
   line-height: 1.7;
 }
@@ -417,8 +417,8 @@
   margin-top: 2px;
 }
 .editor-card {
-  background: white;
-  border: 1px solid #e1e6d9;
+  background: #d5e7ff0c;
+  border: 1px solid var(--line);
   border-radius: 13px;
   padding: 28px;
   margin-bottom: 23px;
@@ -430,7 +430,7 @@
 }
 .editor-card > p {
   font-size: 13px;
-  color: #8b947e;
+  color: var(--muted);
   line-height: 1.7;
   margin-top: -15px;
   margin-bottom: 25px;
@@ -451,14 +451,14 @@
   justify-content: space-between;
   gap: 20px;
   padding: 15px 19px;
-  background: #fff;
-  border: 1px solid #e1e6d9;
+  background: #112842;
+  border: 1px solid var(--line);
   border-radius: 12px;
   box-shadow: 0 8px 30px #26320c08;
 }
 .save-bar > span {
   font-size: 12px;
-  color: #869475;
+  color: var(--muted);
 }
 .save-bar .button {
   gap: 10px;
@@ -492,17 +492,17 @@
 .project-dialog,
 .confirm-dialog {
   padding: 28px;
-  border: 1px solid #dfe5d7;
+  border: 1px solid var(--line);
   border-radius: 17px;
   width: min(680px, calc(100vw - 32px));
   max-height: 90vh;
-  background: #fff;
-  color: #242c1c;
+  background: #112842;
+  color: var(--muted);
   overscroll-behavior: contain;
 }
 .project-dialog::backdrop,
 .confirm-dialog::backdrop {
-  background: #17200ecc;
+  background: #06101fc9;
   backdrop-filter: blur(4px);
 }
 .dialog-heading {
@@ -538,7 +538,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid #dfe5d6;
+  border: 1px solid var(--line);
   border-radius: 9px;
   padding: 12px 15px;
   font-size: 12px;
@@ -547,7 +547,7 @@
   overflow: hidden;
 }
 .upload-button:focus-within {
-  outline: 3px solid #4f593c;
+  outline: 3px solid var(--muted);
   outline-offset: 3px;
 }
 .upload-button input {
@@ -567,7 +567,7 @@
   cursor: pointer;
 }
 .checkbox-field input {
-  accent-color: #4f593c;
+  accent-color: var(--muted);
   width: 17px;
   height: 17px;
   margin: 0;
@@ -575,7 +575,7 @@
 }
 .checkbox-field small {
   display: block;
-  color: #8c967e;
+  color: var(--muted);
   font-size: 11px;
   line-height: 1.7;
   margin-top: 5px;
@@ -585,7 +585,7 @@
   justify-content: flex-end;
   gap: 12px;
   margin-top: 30px;
-  border-top: 1px solid #e8ecdf;
+  border-top: 1px solid var(--line);
   padding-top: 20px;
 }
 .dialog-footer .button {
@@ -602,7 +602,7 @@
 .confirm-dialog p {
   font-size: 14px;
   line-height: 1.7;
-  color: #7e8970;
+  color: var(--muted);
 }
 .danger {
   color: #fff;
@@ -664,7 +664,7 @@
     width: 100%;
     padding: 18px 20px;
     border-right: 0;
-    border-bottom: 1px solid #e1e6d9;
+    border-bottom: 1px solid var(--line);
     flex-direction: row;
     flex-wrap: wrap;
     gap: 15px;
@@ -822,5 +822,238 @@
     white-space: normal;
     min-width: 0;
     line-height: 1.4;
+  }
+}
+.login-page,
+.admin-shell {
+  color-scheme: dark;
+  background:
+    linear-gradient(115deg, #07172de3, #0a1c344d),
+    url(/images/twilight.webp) center/cover fixed;
+  color: var(--ink);
+}
+.login-art h1 em,
+.login-art-footer,
+.studio-label,
+.admin-title .eyebrow {
+  color: #ffc7a9;
+}
+.login-page .login-box {
+  padding: clamp(22px, 3vw, 38px);
+  max-width: 465px;
+  border-radius: 30px;
+  background: rgba(11, 30, 56, 0.82);
+  color: var(--ink);
+  border: 1px solid #ffffff42;
+  backdrop-filter: blur(18px);
+}
+.login-side {
+  padding-block: 90px 48px;
+}
+.login-page .back-link,
+.login-art p,
+.login-page .login-box h2 {
+  color: #fff;
+}
+.login-page .notice {
+  background: #162a46cf;
+  color: #d5e8ff;
+  border-color: var(--line);
+}
+.admin-shell {
+  background:
+    linear-gradient(#07162bc9, #07162be8),
+    url(/images/twilight.webp) center/cover fixed;
+}
+.admin-sidebar,
+.editor-card,
+.admin-stats > div,
+.admin-project-row,
+.save-bar,
+.project-dialog,
+.confirm-dialog,
+.admin-shell .empty-state {
+  background: #10243e9c;
+  backdrop-filter: blur(24px) saturate(125%);
+  border: 1px solid var(--line);
+  border-radius: 21px;
+  box-shadow:
+    inset 0 1px 0 #ffffff0c,
+    0 10px 32px #020e1b24;
+  color: var(--ink);
+}
+.admin-sidebar {
+  border-radius: 0;
+  overflow-y: auto;
+}
+.admin-sidebar nav button {
+  color: #d1dced;
+  border-radius: 14px;
+}
+.admin-sidebar nav button.active,
+.admin-sidebar nav button:hover {
+  color: #fff;
+  background: #d7e8ff22;
+}
+.admin-title .eyebrow,
+.admin-main .eyebrow,
+.login-page .eyebrow {
+  color: #ffc7a9;
+}
+.field small,
+.image-upload-row small,
+.field .password-input button {
+  color: var(--muted);
+}
+.field input,
+.field select,
+.field textarea,
+.upload-button {
+  color: #fff;
+  background: #061b339e;
+  border-radius: 13px;
+  border: 1px solid #aecffc42;
+}
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #a2b5d0;
+}
+.field option {
+  background: #10253e;
+}
+.admin-shell .button,
+.studio-save,
+.studio-action {
+  border-radius: 99px;
+  font-weight: 600;
+}
+.studio-save,
+.studio-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 19px;
+  min-height: 45px;
+  font-size: 14px;
+  border: 1px solid #ffffff45;
+  gap: 9px;
+}
+.studio-save,
+.admin-shell .primary {
+  background: #ecf4ff;
+  color: #0c213c;
+}
+.admin-shell .studio-action {
+  color: #fff;
+  background: #bfdcff22;
+}
+.studio-save:hover,
+.admin-shell .primary:hover {
+  background: #d3e5ff;
+}
+.project-dialog,
+.confirm-dialog {
+  background: #0a1e37f0;
+}
+.admin-shell .icon-button {
+  color: #f7fbff;
+  border-color: var(--line);
+  background: #edf5ff0d;
+}
+.admin-shell .icon-button:hover {
+  background: #fff2;
+}
+.admin-shell .delete-button:hover {
+  color: #ffb39b;
+}
+.admin-shell .checkbox-field input {
+  accent-color: #ffba9b;
+}
+.status-tag.published,
+.success-notice {
+  background: #133c3f;
+  color: #a4f7dc;
+  border-color: #9ef4d239;
+}
+.error-notice,
+.form-error {
+  background: #4c2334;
+  color: #ffccc5;
+  border-color: #ffcdc235;
+}
+.admin-shell .save-bar {
+  background: #112944ef;
+  z-index: 2;
+}
+.experience-form .new-role {
+  margin-bottom: 22px;
+}
+.job-form fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.job-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-block: 0 24px;
+}
+.job-controls h2 {
+  margin: 0 auto 0 0;
+  overflow-wrap: anywhere;
+}
+.job-controls button {
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.job-form .form-grid .field:last-child {
+  margin-bottom: 22px;
+}
+.job-form input[type="month"] {
+  min-height: 46px;
+  appearance: none;
+}
+.admin-main .success-notice,
+.admin-main .error-notice {
+  position: sticky;
+  top: 10px;
+  z-index: 4;
+}
+@media (max-width: 700px) {
+  .admin-sidebar {
+    overflow: visible;
+  }
+  .login-side {
+    padding: 90px 16px 40px;
+  }
+  .job-controls h2 {
+    font-size: 16px;
+  }
+  .job-controls .icon-button {
+    width: 34px;
+    height: 34px;
+  }
+  .job-controls {
+    gap: 5px;
+  }
+  .experience-form .save-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .experience-form .save-bar > span {
+    max-width: none;
+  }
+  .experience-form .studio-save {
+    font-size: 13px;
+    padding-inline: 13px;
+  }
+  .admin-shell .admin-main {
+    padding-inline: 14px;
+  }
+  .admin-sidebar nav button {
+    font-size: 12px;
   }
 }

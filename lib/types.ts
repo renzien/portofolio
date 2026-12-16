@@ -31,8 +31,22 @@ export type SiteSettings = {
   skills: string[];
   liquidEnabled: boolean;
 };
+export type Experience = {
+  id: string;
+  role: string;
+  company: string;
+  start: string;
+  end: string;
+  description: string;
+};
+export type StoredSettings = SiteSettings & {
+  key: string;
+  experience?: Experience[];
+  experienceRevision?: number;
+};
 export type PortfolioData = {
   settings: SiteSettings;
+  experience: Experience[];
   projects: Project[];
   demo: boolean;
 };

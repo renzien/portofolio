@@ -2,22 +2,18 @@
 
 Website portofolio Unity, Android, dan App dengan admin pribadi, MongoDB, dan deployment Next.js di Vercel.
 
-## Update tema biru pastel
+## Pembaruan Liquid Glass
 
-Tema ini menampilkan kolase sampul proyek di pembuka biru pastel, tombol coral, kartu Unity, Android, dan App, serta panel kontak gelap. Ikon dan maskot bergerak saat masuk layar atau saat disorot. Tata letak mengikuti lebar layar.
+Beranda langsung menampilkan nama, profesi, dan perkenalan di atas ilustrasi senja. Navigasi, kartu, tombol, dan filter menggunakan [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) dengan tampilan CSS saat WebGL2 tidak tersedia.
 
-**Gunakan database dan proyek Vercel yang sama. Tidak perlu menjalankan `npm run seed` lagi.** Struktur koleksi dan format konten tidak berubah; proyek, gambar unggahan, profil, email login, dan password lama tetap berada di MongoDB. Pertahankan `MONGODB_URI`, `MONGODB_DB`, dan `APP_URL` di Vercel.
+Gunakan proyek Vercel beserta `MONGODB_URI`, `MONGODB_DB`, dan `APP_URL` yang sudah aktif. Instalasi lama dapat langsung menampilkan tiga pengalaman awal tanpa migrasi atau seed ulang. Saat pertama kali menyimpan melalui **Pengalaman**, admin menyimpan daftar dan nomor revisi di dokumen `settings` yang sama. Daftar kosong juga dihormati. Perubahan LinkedIn berikutnya dikelola secara manual.
 
-Ekstrak ZIP, lalu unggah **isi folder proyek** ke root repositori GitHub yang terhubung ke Vercel. Pastikan `package.json` berada di root yang sama seperti sebelumnya. Setelah commit, tunggu deploy Vercel selesai.
-
-ZIP khusus GitHub ini mengecualikan `.env.local`, `.admin-bootstrap.json`, `node_modules`, dan `.next`. File env yang sudah kamu miliki di komputer bisa tetap dipakai. Lihat `PANDUAN-UPDATE.md` untuk langkah lengkap.
+Ekstrak ZIP dan unggah isi folder proyek ke root repositori GitHub yang terhubung ke Vercel. Pastikan `package.json`, `package-lock.json`, `postcss.config.mjs`, dan `components/liquid-glass` ikut terunggah. Paket mengecualikan rahasia lokal. Lihat `PANDUAN-UPDATE.md` untuk langkah pemasangan.
 
 ## Yang sudah tersedia
 
-- Beranda responsif dengan panel putih, aksen biru pastel dan coral, serta kolase gambar berefek liquid saat diaktifkan di admin.
-- Kolase mengambil hingga lima proyek publik pertama sesuai urutan admin dan dua gambar dari pengaturan beranda. Jumlah karya dihitung dari data publik. Proyek contoh ditandai saat pratinjau tanpa MongoDB.
-- Bagian Tentang memakai maskot robot kecil dengan animasi idle, kedipan, dan lambaian tangan. Animasi mengikuti preferensi gerakan terbatas. Baris tanda tangan nama/lokasi di bawah bio dihapus.
-- Loading screen orisinal **Tiny World**: robot pixel melompati kubus, progress bar, dan transisi masuk. Muncul saat halaman publik dibuka/reload, bisa dilewati dengan tombol atau Escape, serta mengikuti preferensi gerakan terbatas. Intro normal sekitar 2–3 detik, memeriksa gambar hero dan font, dan memiliki batas tunggu 5 detik. Navigasi antarbagian dan halaman admin tidak memutar intro.
+- Latar beranda dapat diganti lewat kontrol panah. Di bagian Tentang, maskot robot melambai dan berkedip mengikuti preferensi gerak perangkat.
+- Menu **Pengalaman** untuk menambah, mengedit, mengurutkan, dan menghapus riwayat kerja, organisasi, atau program belajar. Kosongkan bulan selesai untuk posisi yang masih aktif.
 - Galeri dengan filter Semua karya / Unity / Android / App. Pilihan App juga tersedia pada formulir dan statistik admin.
 - Android: ikon download dan GitHub. Unity: ikon play dan download. App: ikon download, GitHub, dan buka aplikasi (opsional). Tautan terbuka di tab baru.
 - Profil, bio, keahlian, kontak email, GitHub, LinkedIn, dua gambar beranda, judul, dan efek liquid bisa diedit.
@@ -144,9 +140,9 @@ components/Portfolio.tsx    Tampilan portofolio
 components/AdminEditor.tsx  Editor admin
 components/AccountSettings.tsx  Pengaturan email login dan password
 components/LiquidImage.tsx  Efek liquid dengan fallback gerakan terbatas
-components/StartupScreen.tsx  Alur loading, pemuatan aset, skip, dan aksesibilitas
-components/StartupScene.tsx   Maskot robot pixel dan visual loading
-app/startup.css               Animasi intro Tiny World
+components/ExperienceEditor.tsx  Editor riwayat pengalaman
+components/liquid-glass/       Komponen React dan mesin WebGL2
+app/api/admin/experience/     Penyimpanan riwayat dengan nomor revisi
 app/portfolio.css          Tema halaman publik, responsivitas, dan gerakan
 app/globals.css            Gaya dasar bersama
 app/admin.css               Desain halaman admin
@@ -155,7 +151,7 @@ lib/auth.ts                 Sesi, cookie, dan validasi origin
 lib/validation.ts           Validasi semua data dari admin
 lib/defaults.ts             Teks awal dan proyek demo lokal
 scripts/seed.mjs            Pembuatan admin dan indeks
-public/images/             Ilustrasi untuk kolase dan tampilan awal
+public/images/             Ilustrasi senja dan latar alternatif
 ```
 
 Teks label navigasi dan struktur halaman tetap di source; konten profil, hero, gambar, sosial, dan semua proyek diedit lewat admin. MongoDB memakai koleksi `admins`, `sessions`, `loginAttempts`, `settings`, `projects`, dan `media`.
@@ -182,6 +178,13 @@ Integration test menggunakan **MongoDB sungguhan sementara** melalui `mongodb-me
 
 ## Aset dan referensi visual
 
-Tema biru pastel mengikuti susunan kolase dan kartu kategori pada referensi pengguna. Interaksi liquid mempertahankan inspirasi dari [LiveMeFive](https://livemefive.com/). Ilustrasi orisinal `pastel-objects.webp` dibuat dengan ImageGen bawaan untuk kolase. Prompt menggambarkan lengkung keramik teal, bola coral, dan kubus kobalt di atas alas mint dengan pencahayaan studio. `liquid.webp` dan `valley.webp` juga merupakan ilustrasi orisinal. Tipografi menggunakan DM Sans dan Instrument Serif, sedangkan ikon menggunakan Lucide.
+Komponen dari [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) disalin dari registry resmi dengan lisensi MIT di `components/liquid-glass/LICENSE`. Tipografi menggunakan DM Sans dan Instrument Serif, dengan ikon Lucide.
 
-Pembaruan ini disiapkan sebagai source ZIP dan belum dikirim ke GitHub atau deployment Vercel. Database lama dapat dipakai dengan konfigurasi Vercel yang sudah ada.
+Ilustrasi `public/images/twilight.webp` dibuat lewat ImageGen bawaan. Prompt yang digunakan untuk ilustrasi latar ini tersedia di bawah.
+
+<details>
+<summary>Prompt ilustrasi senja</summary>
+
+Create a premium full bleed edge-to-edge landscape digital painting, widescreen 16:9, designed as an atmospheric indie adventure game's title-screen wallpaper without any text or UI. A magical alpine lake at blue hour in a vast highland valley, with a striking coral peach sunset streaming over distant jagged mountain peaks on the RIGHT. A tiny lone dark-haired adult adventurer in a dark navy jacket with a compact leather pack and a vivid bright red-orange scarf flying to the left, seen from behind sitting on a rocky grassy outcrop in the right foreground at 77% x and 66% y, looking over the landscape and shimmering light trail on the water. He is a small atmospheric focal point, about 17 percent of image height. Several tall deep midnight pine silhouettes frame the FAR right and far left edges. Distant warm lights of a lakeside settlement and a thin winding mountain path, wisps of low fog, one or two distant birds. Stunning painted animation background art, layered graphic silhouettes with beautifully detailed edges, atmospheric aerial perspective, hand-painted fine gouache brushwork and cinematic glowing lighting, sophisticated and serene. Upper sky deep ink blue with a few minute stars. Wisps of atmospheric peach and pink clouds ascending diagonally across the right sky, super luminous sliver of golden sun close to the horizon over the lake. Color palette dark midnight blue indigo, luminous azure, warm peach clouds. Composition is IMPORTANT: keep the entire left 45% considerably darker with broad quiet atmospheric shapes of shaded blue mountains so white portfolio typography can be overlaid later. Concentrate the sunset, main landscape details, and the traveller on the right half. Bottom edge deep inky blue foreground fading to midnight navy. Deep blue at top across the whole width. An expansive panorama, natural and poetic. No text, lettering, watermarks, logos, border, website elements, UI, captions or frame.
+
+</details>

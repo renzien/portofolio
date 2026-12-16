@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import { GlassButton } from "./liquid-glass/glass-button";
+import { GlassCard } from "./liquid-glass/glass-card";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -38,7 +40,16 @@ export default function LoginForm({
         <a href="/" className="back-link">
           <ArrowLeft size={15} /> Kembali ke portofolio
         </a>
-        <div className="login-box">
+        <GlassCard
+          className="login-box"
+          blur={14}
+          tint={0.72}
+          optics={{
+            tintColor: "#0d203c",
+            borderColor: "#ffffff",
+            borderAlpha: 0.18,
+          }}
+        >
           <div className="login-icon">
             <LockKeyhole size={23} />
           </div>
@@ -123,17 +134,18 @@ export default function LoginForm({
                 {error}
               </p>
             )}
-            <button
+            <GlassButton
               type="submit"
-              className="button primary login-submit"
+              material="tinted"
+              className="studio-save login-submit"
+              icon={<ArrowUpRight size={17} />}
               disabled={busy || !configured}
             >
               {busy ? "Memeriksa…" : "Masuk ke studio"}
-              <ArrowUpRight size={17} />
-            </button>
+            </GlassButton>
           </form>
           <small>Akses khusus pemilik portofolio.</small>
-        </div>
+        </GlassCard>
       </div>
     </main>
   );

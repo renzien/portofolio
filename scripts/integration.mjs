@@ -313,6 +313,34 @@ try {
     liquidEnabled: true,
   };
   assert.equal((await call("/api/admin/settings", "PUT", profile)).status, 200);
+  const legacyPage = await (await call("/")).text();
+  assert.ok(legacyPage.includes("PT Falah Inovasi Teknologi"));
+  assert.ok(!legacyPage.includes("Lewati intro"));
+  const job = {
+    id: "testing",
+    role: "Developer",
+    company: "Example Studio",
+    start: "2025-06",
+    end: "",
+    description: "Experience saved in MongoDB",
+  };
+  const saveJobs = (experience, revision, options) =>
+    call("/api/admin/experience", "PUT", { experience, revision }, options);
+  assert.equal((await saveJobs([job], 0, { anonymous: true })).status, 401);
+  assert.equal((await saveJobs([{ ...job, end: "2025-05" }], 0)).status, 400);
+  assert.equal((await saveJobs([job], 0)).status, 200);
+  assert.equal((await saveJobs([], 0)).status, 409);
+  assert.equal((await call("/api/admin/settings", "PUT", profile)).status, 200);
+  assert.ok((await (await call("/")).text()).includes(job.description));
+  assert.equal(
+    (await saveJobs([{ ...job, role: "Updated role" }], 1)).status,
+    200,
+  );
+  assert.ok((await (await call("/")).text()).includes("Updated role"));
+  assert.equal((await saveJobs([], 2)).status, 200);
+  const emptyHistory = await (await call("/")).text();
+  assert.ok(!emptyHistory.includes('id="experience"'));
+  assert.ok(!emptyHistory.includes("PT Falah Inovasi Teknologi"));
   assert.ok(
     (await (await call("/")).text()).includes("Integration saved introduction"),
   );
@@ -364,7 +392,7 @@ try {
     root,
   });
   console.log(
-    "PASS: admin seed/idempotence/indexes, authentication, CSRF, cookies, Unity/Android/App CRUD, App category changes and links, drafts, publish, image upload/read, profile persistence, logout, expiry and rate limit (real MongoDB).",
+    "PASS: admin seed/idempotence/indexes, authentication, CSRF, cookies, Unity/Android/App CRUD, drafts, publish, image upload/read, experience validation, persistence, conflicts and removal, profile persistence, logout, expiry and rate limit (real MongoDB).",
   );
   if (process.argv.includes("--preview")) {
     await database.collection("loginAttempts").deleteMany({});
